@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!-- Globaler Skin-Katalog (aus Riot Data Dragon) -->
+    <changeSet id="003-create-skins" author="league-vault">
+        <createTable tableName="skins">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="riot_skin_id" type="BIGINT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="champion_id" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="champion_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="skin_name" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="splash_url" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="loading_url" type="VARCHAR(500)"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createIndex tableName="skins" indexName="idx_skins_champion_id">
+            <column name="champion_id"/>
+        </createIndex>
+        <createIndex tableName="skins" indexName="idx_skins_riot_skin_id">
+            <column name="riot_skin_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/league_vault}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate          # Liquibase �bernimmt das Schema
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+
+riot:
+  api:
+    key: ${RIOT_API_KEY}                        # in .env setzen, niemals hardcoden
+    base-url: https://{region}.api.riotgames.com
+    routing-url: https://{routing}.api.riotgames.com
+    rate-limit:
+      requests-per-second: 20
+      requests-per-two-minutes: 100
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+league-vault:
+  refresh:
+    cooldown-minutes: ${REFRESH_COOLDOWN_MINUTES:15}
+    scheduler-interval-ms: ${REFRESH_SCHEDULER_INTERVAL_MS:900000}  # default: 15 Minuten
+
+logging:
+  level:
+    com.leaguevault: DEBUG
+    org.springframework.security: INFO
