@@ -1,12 +1,7 @@
 package com.leaguevault.infrastructure.persistence.mapper;
 
-import com.leaguevault.domain.model.Account;
-import com.leaguevault.domain.model.RankInfo;
-import com.leaguevault.domain.model.Skin;
-import com.leaguevault.domain.model.User;
-import com.leaguevault.infrastructure.persistence.entity.AccountEntity;
-import com.leaguevault.infrastructure.persistence.entity.SkinEntity;
-import com.leaguevault.infrastructure.persistence.entity.UserEntity;
+import com.leaguevault.domain.model.*;
+import com.leaguevault.infrastructure.persistence.entity.*;
 import org.mapstruct.*;
 
 import java.util.Set;
@@ -58,4 +53,16 @@ public interface PersistenceMapper {
     User toDomain(UserEntity entity);
 
     UserEntity toEntity(User domain);
+
+    // ── Match ─────────────────────────────────────────────────────────────────
+
+    Match toDomain(MatchEntity entity);
+
+    MatchEntity toEntity(Match domain);
+
+    // ── RankSnapshot ──────────────────────────────────────────────────────────
+
+    RankSnapshot toDomain(RankSnapshotEntity entity);
+
+    RankSnapshotEntity toEntity(RankSnapshot domain);
 }

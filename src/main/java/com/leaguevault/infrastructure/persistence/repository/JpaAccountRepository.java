@@ -11,4 +11,9 @@ public interface JpaAccountRepository extends JpaRepository<AccountEntity, UUID>
     Optional<AccountEntity> findByPuuid(String puuid);
 
     boolean existsByIdAndUserId(UUID id, UUID userId);
+
+    boolean existsByPuuidAndUserId(String puuid, UUID userId);
+
+    List<AccountEntity> findBySummonerNameIgnoreCaseAndTagLineIgnoreCase(
+            String summonerName, String tagLine);
 }

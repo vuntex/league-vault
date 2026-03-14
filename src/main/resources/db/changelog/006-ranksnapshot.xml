@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="006-create-rank-snapshots" author="league-vault">
+        <createTable tableName="rank_snapshots">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="UUID">
+                <constraints nullable="false"
+                             foreignKeyName="fk_snapshots_account"
+                             references="lol_accounts(id)"
+                             deleteCascade="true"/>
+            </column>
+            <column name="tier"     type="VARCHAR(20)"><constraints nullable="false"/></column>
+            <column name="division" type="VARCHAR(5)"/>
+            <column name="lp"       type="INT"         defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="wins"     type="INT"         defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="losses"   type="INT"         defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="recorded_at" type="TIMESTAMP WITH TIME ZONE"><constraints nullable="false"/></column>
+        </createTable>
+
+        <createIndex tableName="rank_snapshots" indexName="idx_snapshots_account_recorded">
+            <column name="account_id"/>
+            <column name="recorded_at" descending="true"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

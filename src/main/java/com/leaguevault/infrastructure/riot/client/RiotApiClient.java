@@ -95,4 +95,8 @@ public class RiotApiClient {
                 .collectList()
                 .doOnError(e -> log.error("Riot League API error: {}", e.getMessage()));
     }
+
+    public WebClient getRawWebClient() {
+        return webClient;
+    }
 }

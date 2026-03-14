@@ -9,5 +9,7 @@
     <include file="db/changelog/002-create-accounts.xml"/>
     <include file="db/changelog/003-skins.xml"/>
     <include file="db/changelog/004-account-skins.xml"/>
+    <include file="db/changelog/005-match.xml"/>
+    <include file="db/changelog/006-ranksnapshot.xml"/>
 
 </databaseChangeLog>

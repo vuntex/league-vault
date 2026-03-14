@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <changeSet id="005-create-matches" author="league-vault">
+        <createTable tableName="matches">
+            <column name="id" type="UUID">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="UUID">
+                <constraints nullable="false"
+                             foreignKeyName="fk_matches_account"
+                             references="lol_accounts(id)"
+                             deleteCascade="true"/>
+            </column>
+            <column name="riot_match_id" type="VARCHAR(30)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="queue_id"         type="INT"          defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="win"              type="BOOLEAN"      defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="remake"           type="BOOLEAN"      defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="champion"         type="VARCHAR(60)">  <constraints nullable="false"/></column>
+            <column name="position"         type="VARCHAR(10)"/>
+            <column name="kills"            type="INT"          defaultValueNumeric="0"/>
+            <column name="deaths"           type="INT"          defaultValueNumeric="0"/>
+            <column name="assists"          type="INT"          defaultValueNumeric="0"/>
+            <column name="damage_dealt"     type="INT"          defaultValueNumeric="0"/>
+            <column name="vision_score"     type="INT"          defaultValueNumeric="0"/>
+            <column name="gold_earned"      type="INT"          defaultValueNumeric="0"/>
+            <column name="cs_total"         type="INT"          defaultValueNumeric="0"/>
+            <column name="duration_seconds" type="INT"          defaultValueNumeric="0"/>
+            <column name="lp_before"        type="INT"/>
+            <column name="lp_after"         type="INT"/>
+            <column name="lp_change"        type="INT"/>
+            <column name="played_at"        type="TIMESTAMP WITH TIME ZONE"><constraints nullable="false"/></column>
+            <column name="created_at"       type="TIMESTAMP WITH TIME ZONE"><constraints nullable="false"/></column>
+        </createTable>
+
+        <createIndex tableName="matches" indexName="idx_matches_account_played">
+            <column name="account_id"/>
+            <column name="played_at" descending="true"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
